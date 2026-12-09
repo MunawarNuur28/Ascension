@@ -1,4 +1,6 @@
-# ASCENSION
+# Amal
+
+_Working name, previously ASCENSION._
 
 Holistic wellbeing app for women, rooted in Islamic principles. **Soul. Mind. Body.**
 

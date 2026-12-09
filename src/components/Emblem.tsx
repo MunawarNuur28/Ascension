@@ -35,7 +35,7 @@ export function Wordmark() {
     <View style={styles.wordmark}>
       <Emblem size={40} />
       <View>
-        <AppText variant="heading" style={{ letterSpacing: 5 }}>ASCENSION</AppText>
+        <AppText variant="heading" style={{ letterSpacing: 8 }}>AMAL</AppText>
         <AppText variant="script" color={colors.accent} style={{ fontSize: 18, lineHeight: 22 }}>
           Built through adversity
         </AppText>

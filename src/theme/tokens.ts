@@ -1,5 +1,5 @@
 /**
- * ASCENSION design tokens.
+ * Amal design tokens.
  * Premium dark interface: black / charcoal, metallic accents, glowing orange.
  * A calmer variant (`calm`) softens the glow for sensitive wellbeing screens.
  */
