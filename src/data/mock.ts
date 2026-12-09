@@ -2,11 +2,9 @@
  * Fictional sample content for the prototype only.
  * Religious, clinical and fitness content must be reviewed before release.
  */
-import type { PillarKey } from '@/theme/tokens';
-
 export const user = {
   firstName: 'Amira',
-  journeyStage: 2, // 1 Awaken … 5 Ascend
+  journeyStage: 1, // 1 Awaken … 5 Ascend
 };
 
 export const journeyStages = [
@@ -22,16 +20,3 @@ export const todaysReflection = {
   source: "Qur'an 94:6",
 };
 
-export type RoadmapTask = {
-  id: string;
-  pillar: PillarKey;
-  title: string;
-  detail: string;
-  minutes: number;
-};
-
-export const todaysRoadmap: RoadmapTask[] = [
-  { id: 't1', pillar: 'soul', title: 'Read a reflection', detail: 'Five quiet minutes with today’s verse.', minutes: 5 },
-  { id: 't2', pillar: 'mind', title: 'Journal', detail: 'What do I need right now?', minutes: 10 },
-  { id: 't3', pillar: 'body', title: 'Take a walk', detail: 'A 15-minute walk, at your own pace.', minutes: 15 },
-];

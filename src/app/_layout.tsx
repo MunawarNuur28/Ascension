@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { AppStateProvider } from '@/state/AppState';
 import { colors, fonts } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -40,10 +41,13 @@ export default function RootLayout() {
   if (!loaded && !error) return null;
 
   return (
+    <AppStateProvider>
     <ThemeProvider value={theme}>
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
+        <Stack.Screen name="support" options={{ presentation: 'modal' }} />
         <Stack.Screen
           name="design"
           options={{
@@ -56,5 +60,6 @@ export default function RootLayout() {
         />
       </Stack>
     </ThemeProvider>
+    </AppStateProvider>
   );
 }
