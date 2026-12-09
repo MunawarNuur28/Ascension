@@ -23,6 +23,16 @@ const theme = {
   },
 };
 
+const pushed = (title: string) => ({
+  headerShown: true,
+  title,
+  headerStyle: { backgroundColor: colors.background },
+  headerShadowVisible: false,
+  headerTintColor: colors.text,
+  headerTitleStyle: { fontFamily: fonts.serif, fontSize: 22 },
+  headerBackButtonDisplayMode: 'minimal' as const,
+});
+
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     GreatVibes_400Regular,
@@ -48,16 +58,12 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
         <Stack.Screen name="support" options={{ presentation: 'modal' }} />
-        <Stack.Screen
-          name="design"
-          options={{
-            headerShown: true,
-            title: 'Design system',
-            headerStyle: { backgroundColor: colors.surface },
-            headerTintColor: colors.text,
-            headerTitleStyle: { fontFamily: fonts.serif, fontSize: 22 },
-          }}
-        />
+        <Stack.Screen name="design" options={pushed('Design system')} />
+        <Stack.Screen name="soul" options={pushed('Soul')} />
+        <Stack.Screen name="mind" options={pushed('Mind')} />
+        <Stack.Screen name="body" options={pushed('Body')} />
+        <Stack.Screen name="membership" options={pushed('Membership')} />
+        <Stack.Screen name="studio" options={pushed('Founder studio')} />
       </Stack>
     </ThemeProvider>
     </AppStateProvider>

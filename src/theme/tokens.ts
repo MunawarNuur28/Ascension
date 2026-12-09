@@ -88,10 +88,10 @@ export const fonts = {
  */
 export const type = {
   script: { fontFamily: fonts.script, fontSize: 40, lineHeight: 52 },
-  display: { fontFamily: fonts.serif, fontSize: 36, lineHeight: 42 },
-  title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 34 },
-  quote: { fontFamily: fonts.serifItalic, fontSize: 28, lineHeight: 34 },
-  heading: { fontFamily: fonts.serifBold, fontSize: 22, lineHeight: 28 },
+  display: { fontVariant: ['lining-nums'], fontFamily: fonts.serif, fontSize: 36, lineHeight: 42 },
+  title: { fontVariant: ['lining-nums'], fontFamily: fonts.serif, fontSize: 28, lineHeight: 34 },
+  quote: { fontVariant: ['lining-nums'], fontFamily: fonts.serifItalic, fontSize: 28, lineHeight: 34 },
+  heading: { fontVariant: ['lining-nums'], fontFamily: fonts.serifBold, fontSize: 22, lineHeight: 28 },
   body: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 25 },
   bodyStrong: { fontFamily: fonts.sansMedium, fontSize: 16, lineHeight: 25 },
   small: { fontFamily: fonts.sansRegular, fontSize: 14, lineHeight: 21 },

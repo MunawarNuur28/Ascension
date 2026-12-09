@@ -10,6 +10,8 @@ export type Preferences = {
   memoryConsent: boolean;
 };
 
+export type JournalEntry = { id: string; prompt: string; text: string; date: string };
+
 type AppState = {
   onboarded: boolean;
   completeOnboarding: () => void;
@@ -22,6 +24,12 @@ type AppState = {
   setTaskStatus: (id: string, status: TaskStatus) => void;
   messages: ChatMessage[];
   sendMessage: (text: string) => void;
+  journal: JournalEntry[];
+  addJournalEntry: (prompt: string, text: string) => void;
+  /** What the companion remembers, if the user consented. */
+  memories: string[];
+  forget: (item: string) => void;
+  forgetAll: () => void;
 };
 
 const Ctx = createContext<AppState | null>(null);
@@ -39,6 +47,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [mood, setMoodState] = useState<Mood | null>(null);
   const [tasks, setTasks] = useState<RoadmapTask[]>(planFor('okay'));
   const [messages, setMessages] = useState<ChatMessage[]>([openingMessage]);
+  const [journal, setJournal] = useState<JournalEntry[]>([
+    { id: 'j0', prompt: 'What small win am I proud of?', text: 'I went for a walk even though I didn’t want to.', date: 'Yesterday' },
+  ]);
+  const [forgotten, setForgotten] = useState<string[]>([]);
+
+  const faithLabel = { daily: 'every day', sometimes: 'sometimes', minimal: 'lightly' }[prefs.faithContent];
+  const allMemories = prefs.memoryConsent
+    ? [
+        ...prefs.goals.map((g) => `Goal: ${g}`),
+        `Likes faith content ${faithLabel}`,
+        ...(mood ? [`Felt ${mood} at today’s check-in`] : []),
+      ]
+    : [];
+  const memories = allMemories.filter((m) => !forgotten.includes(m));
 
   const value = useMemo<AppState>(
     () => ({
@@ -67,8 +89,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         setMessages((cur) => [...cur, user]);
         setTimeout(() => setMessages((cur) => [...cur, reply]), 700);
       },
+      journal,
+      addJournalEntry: (prompt, text) =>
+        setJournal((cur) => [{ id: `j${nextId++}`, prompt, text, date: 'Today' }, ...cur]),
+      memories,
+      forget: (item) => setForgotten((cur) => [...cur, item]),
+      forgetAll: () => setForgotten(allMemories),
     }),
-    [onboarded, prefs, mood, tasks, messages],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [onboarded, prefs, mood, tasks, messages, journal, forgotten],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
