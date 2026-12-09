@@ -22,7 +22,7 @@ Scan the QR code with the **Expo Go** app on your phone, or press `w` to open it
 
 ## Prototype plan
 
-1. Set up project and design system ✅
+1. Set up project and design system ✅ (fonts: Great Vibes script, Cormorant Garamond serif, Jost sans)
 2. Core journey: onboarding, daily roadmap, mood check-in, companion chat, crisis-support path
 3. Soul, Mind and Body sections, Progress, Profile and privacy settings, membership mockup
 4. Test on phones with beta clients and write the MVP plan

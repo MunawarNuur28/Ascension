@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View } from 'react-native';
 
-import { colors, metallicGradient } from '@/theme/tokens';
+import { colors, fonts, metallicGradient } from '@/theme/tokens';
 
 import { AppText } from './AppText';
 
@@ -20,7 +20,7 @@ export function Emblem({ size = 72 }: { size?: number }) {
         style={{ width: size, height: size, borderRadius: size / 2, padding: ring }}>
         <View style={[styles.core, { borderRadius: size / 2 }]}>
           <AppText
-            style={{ fontSize: size * 0.5, lineHeight: size * 0.6, fontWeight: '900' }}
+            style={{ fontFamily: fonts.serifBold, fontSize: size * 0.62, lineHeight: size * 0.72 }}
             color={colors.accent}>
             A
           </AppText>
@@ -35,8 +35,8 @@ export function Wordmark() {
     <View style={styles.wordmark}>
       <Emblem size={40} />
       <View>
-        <AppText variant="heading" style={{ letterSpacing: 4 }}>ASCENSION</AppText>
-        <AppText variant="caption" muted style={{ fontSize: 9, letterSpacing: 2 }}>
+        <AppText variant="heading" style={{ letterSpacing: 5 }}>ASCENSION</AppText>
+        <AppText variant="script" color={colors.accent} style={{ fontSize: 18, lineHeight: 22 }}>
           Built through adversity
         </AppText>
       </View>

@@ -71,14 +71,31 @@ export const radius = {
   pill: 999,
 } as const;
 
+export const fonts = {
+  script: 'GreatVibes_400Regular',
+  serif: 'CormorantGaramond_600SemiBold',
+  serifBold: 'CormorantGaramond_700Bold',
+  serifItalic: 'CormorantGaramond_500Medium_Italic',
+  sans: 'Jost_300Light',
+  sansRegular: 'Jost_400Regular',
+  sansMedium: 'Jost_500Medium',
+} as const;
+
+/**
+ * Type pairing: a flowing script for moments of warmth (greetings, the brand line),
+ * an elegant high-contrast serif for headings, and a light geometric sans for
+ * comfortable reading. Script is never used for body text, to keep it easy to read.
+ */
 export const type = {
-  display: { fontSize: 32, lineHeight: 38, fontWeight: '800', letterSpacing: 0.5 },
-  title: { fontSize: 24, lineHeight: 30, fontWeight: '700' },
-  heading: { fontSize: 18, lineHeight: 24, fontWeight: '700' },
-  body: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
-  bodyStrong: { fontSize: 16, lineHeight: 24, fontWeight: '600' },
-  small: { fontSize: 14, lineHeight: 20, fontWeight: '400' },
-  caption: { fontSize: 12, lineHeight: 16, fontWeight: '600', letterSpacing: 1.6 },
+  script: { fontFamily: fonts.script, fontSize: 40, lineHeight: 52 },
+  display: { fontFamily: fonts.serif, fontSize: 36, lineHeight: 42 },
+  title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 34 },
+  quote: { fontFamily: fonts.serifItalic, fontSize: 28, lineHeight: 34 },
+  heading: { fontFamily: fonts.serifBold, fontSize: 22, lineHeight: 28 },
+  body: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 25 },
+  bodyStrong: { fontFamily: fonts.sansMedium, fontSize: 16, lineHeight: 25 },
+  small: { fontFamily: fonts.sansRegular, fontSize: 14, lineHeight: 21 },
+  caption: { fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 16, letterSpacing: 2.2 },
 } as const;
 
 export type TypeVariant = keyof typeof type;

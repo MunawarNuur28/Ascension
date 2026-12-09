@@ -11,13 +11,14 @@ export default function HomeScreen() {
       <Wordmark />
 
       <View style={{ gap: spacing.xs }}>
-        <AppText variant="display">Assalamu alaikum, {user.firstName}</AppText>
+        <AppText variant="script">Assalamu alaikum,</AppText>
+        <AppText variant="display">{user.firstName}</AppText>
         <AppText muted>Another opportunity to grow.</AppText>
       </View>
 
       <Card glow>
         <AppText variant="caption">Today’s reflection</AppText>
-        <AppText variant="title">{todaysReflection.text}</AppText>
+        <AppText variant="quote">“{todaysReflection.text}”</AppText>
         <AppText variant="small" color={colors.accent}>{todaysReflection.source}</AppText>
       </Card>
 
